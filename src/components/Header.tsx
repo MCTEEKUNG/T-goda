@@ -1,6 +1,19 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 export default function Header() {
+  const pathname = usePathname();
+
+  const navLinks = [
+    { name: "Explore", href: "/" },
+    { name: "Hotels", href: "/search" },
+    { name: "Flights", href: "/flights" },
+    { name: "Deals", href: "/deals" },
+    { name: "Support", href: "/support" },
+  ];
+
   return (
     <header className="bg-white/95 backdrop-blur-sm fixed top-0 w-full z-50 border-b border-slate-200 shadow-sm antialiased font-h1">
       <div className="max-w-[1280px] mx-auto flex items-center justify-between px-6 h-20">
@@ -9,36 +22,34 @@ export default function Header() {
             T-Goda
           </Link>
           <nav className="hidden md:flex items-center gap-8">
-            <Link
-              href="/"
-              className="text-blue-600 border-b-2 border-blue-600 pb-1 font-bold transition-all duration-200"
-            >
-              Explore
-            </Link>
-            <Link
-              href="/hotel"
-              className="text-slate-600 font-medium hover:text-blue-500 transition-all duration-200"
-            >
-              Hotels
-            </Link>
-            <Link
-              href="/search"
-              className="text-slate-600 font-medium hover:text-blue-500 transition-all duration-200"
-            >
-              Flights
-            </Link>
-            <Link
-              href="/"
-              className="text-slate-600 font-medium hover:text-blue-500 transition-all duration-200"
-            >
-              Deals
-            </Link>
-            <Link
-              href="/"
-              className="text-slate-600 font-medium hover:text-blue-500 transition-all duration-200"
-            >
-              Support
-            </Link>
+            {navLinks.map((link) => {
+              let active = false;
+              if (link.name === "Explore" && pathname === "/") active = true;
+              if (
+                link.name === "Hotels" &&
+                (pathname === "/search" || pathname === "/hotel")
+              )
+                active = true;
+              if (link.name === "Flights" && pathname === "/flights")
+                active = true;
+              if (link.name === "Deals" && pathname === "/deals") active = true;
+              if (link.name === "Support" && pathname === "/support")
+                active = true;
+
+              return (
+                <Link
+                  key={link.name}
+                  href={link.href}
+                  className={
+                    active
+                      ? "text-blue-600 border-b-2 border-blue-600 pb-1 font-bold transition-all duration-200"
+                      : "text-slate-600 font-medium hover:text-blue-500 transition-all duration-200"
+                  }
+                >
+                  {link.name}
+                </Link>
+              );
+            })}
           </nav>
         </div>
         <div className="flex items-center gap-4">
